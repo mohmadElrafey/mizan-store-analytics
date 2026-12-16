@@ -87,6 +87,12 @@ describe('reading a file', () => {
     await expect(inspectFile(new Blob(['Date,Product,Price\n2026-01-01,"Mug,10\n2026-01-02,Cup,20']))).rejects.toMatchObject({ row: 2 });
   });
 
+  it('refuses a file with more columns than the page could show', async () => {
+    const wide = (columns: number): Blob => new Blob([`Date,Product,Price${',x'.repeat(columns - 3)}\n2026-01-01,Mug,10${','.repeat(columns - 3)}\n`]);
+    await expect(inspectFile(wide(1000))).resolves.toMatchObject({ mapping: { date: 0, product: 1, unitPrice: 2 } });
+    await expect(inspectFile(wide(1001))).rejects.toThrow('1001 columns');
+  });
+
   it('stops when asked to', async () => {
     const controller = new AbortController();
     controller.abort();
@@ -113,7 +119,26 @@ describe('reading a file', () => {
 describe('CSV export', () => {
   it('defuses formulas in text and leaves numbers alone', () => {
     const csv = toCsv([['=HYPERLINK("http://x")', '+1', '-2', '@SUM(A1)', '\t=1', ' =1', 'Mug', -5, null]]);
-    expect(csv).toBe(`\ufeff"'=HYPERLINK(""http://x"")",'+1,'-2,'@SUM(A1),"'\t=1",' =1,Mug,-5,\r\n`);
+    expect(csv).toBe(`\ufeff"'=HYPERLINK(""http://x"")",'+1,'-2,'@SUM(A1),"'\t'=1",' =1,Mug,-5,\r\n`);
+  });
+
+  // With an Arabic or European Windows, Excel splits on semicolons and ends rows at line breaks inside this
+  // file's quotes, so the middle of a text can become a cell of its own.
+  it.each([
+    ['Ali;=1+1;x', "Ali;'=1+1;x"],
+    ['Ali;"=1+1;x', "Ali;'\"=1+1;x"],
+    ['Ali; @SUM(A1)', "Ali;' @SUM(A1)"],
+    ['Ali\t=1+1', "Ali\t'=1+1"],
+    ['Ali\r\n=1+1', "Ali\r\n'=1+1"],
+    ['Mug; large, 2+1 free', 'Mug; large, 2+1 free'],
+  ])('defuses a formula hidden after a separator in %j', (text, expected) => {
+    expect(toCsv([[text]])).toBe(`\ufeff"${expected.replaceAll('"', '""')}"\r\n`);
+  });
+
+  it('writes a very long text without stalling', () => {
+    const started = performance.now();
+    toCsv([['\t'.repeat(100_000), ' '.repeat(100_000), ';'.repeat(100_000)]]);
+    expect(performance.now() - started).toBeLessThan(1000);
   });
 });
 

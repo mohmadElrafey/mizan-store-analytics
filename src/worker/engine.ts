@@ -10,6 +10,7 @@ import { inspectFile, readOrders } from '../ingest/readFile';
 import type { SampleContent } from '../sample/content';
 import { DEFAULT_CONTENT } from '../sample/defaults';
 import { generateSampleCsv, templateCsv } from '../sample/generate';
+import { prepareSample } from '../sample/orders';
 import type { Api, Method } from './protocol';
 import { loadCurrent, removeCurrent, saveCurrent } from './storage';
 
@@ -101,7 +102,11 @@ export function createEngine(): Handlers {
 
     async restore() {
       const saved = await loadCurrent();
-      if (!saved) return null;
+      if (!saved) {
+        // The page now asks the server which sample store to show. The wait is put to use.
+        setTimeout(prepareSample, 0);
+        return null;
+      }
       open(saved.dataset);
       return { meta: { ...saved.meta, assumptions: sanitizeAssumptions(saved.meta.assumptions) }, info: describeDataset(saved.dataset) };
     },

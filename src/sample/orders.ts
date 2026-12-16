@@ -1,4 +1,5 @@
 import { dayFromIso, type DayRange, dayToDate, inRange } from '../domain/calendar';
+import { once } from '../domain/once';
 import { type Campaign, SAMPLE_YEAR, type SampleContent, type SampleProduct, type TypedOrder } from './content';
 import { DEFAULT_CONTENT } from './defaults';
 import { createRandom, numberFor } from './random';
@@ -48,6 +49,9 @@ const original = once(() => {
   });
   return { numbers, orders };
 });
+
+/** Every sample store starts from the original one, so it can be generated before anybody knows which is wanted. */
+export const prepareSample = (): void => void original();
 
 /** Every order of the sample store: the generated ones, then those the owner typed. */
 export function sampleOrders(content: SampleContent): DraftOrder[] {
@@ -210,9 +214,4 @@ export function stockAtEnd(content: SampleContent, orders: readonly DraftOrder[]
     }
   }
   return new Map(content.products.map(({ id, coverDays }) => [id, Math.round(((recent.get(id) ?? 0) / STOCK_PACE_DAYS) * coverDays)]));
-}
-
-function once<T>(make: () => T): () => T {
-  let made: { value: T } | null = null;
-  return () => (made ??= { value: make() }).value;
 }

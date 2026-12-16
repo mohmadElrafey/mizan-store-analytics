@@ -117,6 +117,17 @@ describe('parseMoney', () => {
   ])('detects the decimal mark of %j', (samples, expected) => {
     expect(detectDecimalMark(samples)).toBe(expected);
   });
+
+  // The worker does one thing at a time: a cell that takes minutes cannot be cancelled.
+  it.each([
+    ['digits', `${'1'.repeat(90_000)}x`],
+    ['dots', `1${'.'.repeat(90_000)}1`],
+  ])('gives up on a hostile cell of %s at once', (_, text) => {
+    const started = performance.now();
+    expect(parseMoney(text)).toBeNull();
+    expect(detectDecimalMark([text])).toBe('.');
+    expect(performance.now() - started).toBeLessThan(1000);
+  });
 });
 
 describe('parseDate', () => {

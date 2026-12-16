@@ -10,6 +10,8 @@ import { cleanText } from './text';
 const SAMPLE_BYTES = 1_000_000;
 const SAMPLE_ROWS = 2_000;
 const PREVIEW_ROWS = 5;
+/** The page draws every column many times, so a file of nothing but commas would freeze it. */
+const MOST_COLUMNS = 1_000;
 
 export interface Format {
   encoding: Encoding;
@@ -41,6 +43,7 @@ export async function inspectFile(file: Blob, forced: Partial<Format> = {}): Pro
     .filter((fields, index) => !(index === 0 && isSeparatorHint(fields, delimiter)));
   if (isWholeFile && rows.length < 2) assertQuotesClosed(complete, delimiter);
   const headers = (rows.shift() ?? []).map(cleanText);
+  if (headers.length > MOST_COLUMNS) throw new Error(`The file has ${headers.length} columns`);
   const mapping = detectMapping(headers, rows);
   const samples = rows.slice(0, 500);
   return {

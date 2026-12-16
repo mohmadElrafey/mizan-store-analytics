@@ -16,8 +16,9 @@ export function getStore(): ContentStore | null {
 }
 
 function openPostgres(connectionString: string): ContentStore {
-  // Many serverless instances share one database, so each keeps few connections and drops idle ones.
-  const pool = new pg.Pool({ connectionString, max: 3, idleTimeoutMillis: 5_000, connectionTimeoutMillis: 5_000 });
+  // Many serverless instances share one database, so each keeps few connections and drops idle ones. A database
+  // that stops answering ends in an error, instead of holding the request and one of the connections for minutes.
+  const pool = new pg.Pool({ connectionString, max: 3, idleTimeoutMillis: 5_000, connectionTimeoutMillis: 5_000, query_timeout: 5_000 });
   // Without a listener, a connection dropped while idle would crash the process.
   pool.on('error', (error) => console.error('Postgres connection lost:', error.message));
   return createPostgresStore({

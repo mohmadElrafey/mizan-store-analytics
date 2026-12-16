@@ -2,6 +2,9 @@ import { z } from 'zod';
 import { dayFromIso } from '../domain/calendar.js';
 import { LAST_DATE, ORDER_STATUSES, SAMPLE_YEAR, type SampleContent } from './content.js';
 
+// Zod otherwise tries to compile its checks with `new Function`, which our content security policy reports.
+z.config({ jitless: true });
+
 /** Every rule for what may be saved. The server checks each write with it and the dashboard shows its messages. */
 export const COUNTS = { products: 80, campaigns: 12, orders: 200, lines: 10 } as const;
 const LONGEST_CAMPAIGN_DAYS = 60;

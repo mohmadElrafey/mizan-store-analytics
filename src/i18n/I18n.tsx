@@ -30,6 +30,13 @@ export function I18nProvider({ locale, currency, meta, children }: I18nProviderP
     [locale, currency],
   );
 
+  // The first numbers and dates of a language are slow to set up. The page has time for it now, while the
+  // worker reads the orders, and not when the figures arrive.
+  useEffect(() => {
+    value.fmt.number(0);
+    value.fmt.date(0);
+  }, [value]);
+
   useEffect(() => {
     const root = document.documentElement;
     root.lang = locale;
