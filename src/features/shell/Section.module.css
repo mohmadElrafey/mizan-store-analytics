@@ -1,0 +1,17 @@
+.section {
+  margin-block-start: var(--space-8);
+}
+.close {
+  margin-block-start: var(--space-6);
+}
+.header {
+  margin-block-end: var(--space-3);
+}
+.header h2 {
+  font-size: var(--text-section);
+  max-inline-size: 52ch;
+}
+.header p {
+  max-inline-size: 72ch;
+  margin-block-start: var(--space-1);
+}

@@ -1,0 +1,122 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-end: var(--space-2);
+}
+.controls input {
+  inline-size: min(16rem, 100%);
+}
+.table {
+  inline-size: 100%;
+  border-block-start: 1px solid var(--rule-strong);
+}
+.table th,
+.table td {
+  padding: 0.375rem 0.5rem;
+  border-block-end: 1px solid var(--rule);
+  text-align: end;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.table .name {
+  text-align: start;
+  padding-inline-start: 0;
+  white-space: normal;
+}
+.table tbody tr:hover {
+  background: var(--paper-2);
+}
+.table thead th {
+  font-size: var(--text-small);
+  color: var(--ink-2);
+  border-color: var(--ink-3);
+}
+.table thead button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  min-block-size: 2rem;
+}
+.table thead button:hover {
+  color: var(--ink);
+}
+.idle {
+  opacity: 0;
+}
+.table thead button:hover .idle,
+.table thead button:focus-visible .idle {
+  opacity: 0.5;
+}
+.name button {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.name button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.table .kept {
+  inline-size: 34%;
+}
+.keptCell {
+  display: grid;
+  grid-template-columns: minmax(3rem, 1fr) 6.5rem;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+.bar {
+  inline-size: 100%;
+  block-size: 1rem;
+}
+[dir='rtl'] .bar {
+  transform: scaleX(-1);
+}
+.bar line {
+  stroke: var(--ink-3);
+}
+.gainBar {
+  fill: var(--kept);
+}
+.lossBar {
+  fill: var(--lost);
+}
+.empty {
+  padding-block: var(--space-4);
+}
+.more {
+  margin-block-start: var(--space-4);
+}
+@media (max-width: 60rem) {
+  .bar {
+    display: none;
+  }
+  .keptCell {
+    display: block;
+  }
+  .table .kept {
+    inline-size: auto;
+  }
+}
+@media (max-width: 44rem) {
+  .units,
+  .returns,
+  .cover {
+    display: none;
+  }
+  .table th,
+  .table td {
+    padding-inline: 0.25rem;
+  }
+  .name button {
+    min-block-size: 2.75rem;
+  }
+}
+@media (pointer: coarse) {
+  .table thead button {
+    min-block-size: 2.75rem;
+  }
+}

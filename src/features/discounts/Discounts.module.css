@@ -1,0 +1,40 @@
+.row {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) 2.4fr;
+  gap: var(--space-3) var(--space-5);
+  padding-block: var(--space-3);
+  border-block-start: 1px solid var(--rule);
+}
+.bars {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+}
+.bar {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: center;
+}
+.bar dd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  white-space: nowrap;
+}
+.fill {
+  block-size: 0.875rem;
+  border-start-end-radius: 3px;
+  border-end-end-radius: 3px;
+}
+.given {
+  background: var(--lost);
+}
+.brought {
+  background: var(--kept);
+}
+@media (max-width: 40rem) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}

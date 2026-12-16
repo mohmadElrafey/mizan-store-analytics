@@ -1,0 +1,19 @@
+.title {
+  font-size: var(--text-answer);
+  letter-spacing: -0.01em;
+}
+[lang='ar'] .title {
+  letter-spacing: 0;
+}
+.kept {
+  color: var(--kept);
+  white-space: nowrap;
+}
+.lost {
+  color: var(--lost-text);
+  white-space: nowrap;
+}
+.summary {
+  margin-block-start: var(--space-2);
+  max-inline-size: 100ch;
+}

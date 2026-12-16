@@ -1,0 +1,85 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+}
+.skip {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  background: var(--ink);
+  color: var(--paper);
+}
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+.name {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.tagline {
+  padding-inline-start: var(--space-3);
+  border-inline-start: 1px solid var(--rule);
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.language {
+  min-block-size: 2.5rem;
+  padding-inline: var(--space-2);
+  font-weight: 600;
+}
+.language:hover {
+  background: var(--paper-2);
+}
+.short {
+  display: none;
+}
+@media (max-width: 60rem) {
+  .tagline {
+    display: none;
+  }
+}
+@media (max-width: 40rem) {
+  .long {
+    display: none;
+  }
+  .short {
+    display: inline;
+  }
+  .tools {
+    gap: 0;
+  }
+  .tools > :last-child {
+    margin-inline-start: var(--space-2);
+    padding-inline: var(--space-3);
+  }
+  .tools > :last-child svg {
+    display: none;
+  }
+  .brand {
+    gap: var(--space-2);
+  }
+  .name {
+    font-size: 1.625rem;
+  }
+}
+@media (pointer: coarse) {
+  .language {
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+  }
+}

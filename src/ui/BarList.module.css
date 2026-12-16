@@ -1,0 +1,79 @@
+.list {
+  --label: 11rem;
+  --value: 8.5rem;
+  --gap: 0.75rem;
+}
+.head {
+  position: relative;
+  block-size: 1.5rem;
+  margin-inline: calc(var(--label) + var(--gap)) calc(var(--value) + var(--gap));
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+.referenceLabel {
+  position: absolute;
+  inset-block-end: 0.125rem;
+  white-space: nowrap;
+  padding-inline-start: 0.25rem;
+}
+.row {
+  display: grid;
+  grid-template-columns: var(--label) minmax(0, 1fr) var(--value);
+  align-items: center;
+  gap: var(--gap);
+  min-block-size: 2rem;
+}
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.label:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.track {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+.bar {
+  block-size: 0.875rem;
+  border-start-end-radius: 3px;
+  border-end-end-radius: 3px;
+}
+.cost {
+  background: var(--cost);
+}
+.lost {
+  background: var(--lost);
+}
+.kept {
+  background: var(--kept);
+}
+.reference {
+  position: absolute;
+  inset-block: 0;
+  border-inline-start: 1.5px dashed var(--ink-2);
+}
+.value {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: space-between;
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+@media (max-width: 40rem) {
+  .list {
+    --label: 7.5rem;
+    --value: 4.5rem;
+    --gap: 0.5rem;
+  }
+  .label {
+    min-block-size: 2.75rem;
+  }
+  .value > :global(.quiet) {
+    display: none;
+  }
+}

@@ -1,0 +1,77 @@
+@page {
+  size: A4;
+  margin: 14mm;
+}
+.report {
+  font-size: 8.5pt;
+  line-height: 1.4;
+}
+.header {
+  padding-block-end: 3mm;
+  border-block-end: 3px double var(--rule-strong);
+}
+.header h1 {
+  font-size: 25pt;
+}
+.report h2 {
+  font-size: 14pt;
+  margin-block: 5mm 1.5mm;
+}
+.report table {
+  inline-size: 100%;
+}
+.report th,
+.report td {
+  padding-block: 0.9mm;
+  border-block-end: 0.5pt solid var(--rule);
+  text-align: end;
+  font-weight: 400;
+}
+.report small {
+  display: block;
+  color: var(--ink-2);
+}
+.report th:first-child {
+  text-align: start;
+}
+.split {
+  margin-block-start: 3mm;
+}
+.split tbody tr:last-child > * {
+  font-weight: 600;
+  border-block-start: 0.75pt solid var(--rule-strong);
+  border-block-end: 3px double var(--rule-strong);
+}
+.split .track {
+  inline-size: 50%;
+  text-align: start;
+}
+.track span {
+  display: block;
+  block-size: 3.5mm;
+}
+.cost {
+  background: var(--cost);
+}
+.lost {
+  background: var(--lost);
+}
+.kept {
+  background: var(--kept);
+}
+.decisions li {
+  display: flex;
+  justify-content: space-between;
+  gap: 6mm;
+  padding-block: 1.5mm;
+  border-block-end: 0.5pt solid var(--rule);
+  break-inside: avoid;
+}
+.decisions li > span {
+  white-space: nowrap;
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7mm;
+}

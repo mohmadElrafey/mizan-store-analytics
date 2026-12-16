@@ -1,0 +1,46 @@
+.group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+.option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.25rem;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.option input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.option span {
+  padding-block: 0.25rem;
+  border-block-end: 2px solid transparent;
+}
+.option:hover span {
+  color: var(--ink);
+}
+.option input:checked + span {
+  color: var(--ink);
+  font-weight: 600;
+  border-color: var(--ink);
+}
+.option input:disabled + span {
+  color: var(--ink-3);
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+.option input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+@media (pointer: coarse) {
+  .option {
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+  }
+}

@@ -1,0 +1,23 @@
+.footer {
+  margin-block: var(--space-8) var(--space-6);
+  padding-block-start: var(--space-4);
+  border-block-start: 3px double var(--rule-strong);
+}
+.footer summary {
+  display: inline-block;
+  padding-block: var(--space-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+.footer dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: var(--space-4) var(--space-6);
+  padding-block: var(--space-3) var(--space-5);
+}
+.footer dt {
+  font-weight: 600;
+}
+.footer dd {
+  margin: 0;
+}

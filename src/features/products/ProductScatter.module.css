@@ -1,0 +1,68 @@
+.chart {
+  position: relative;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+}
+.stage svg {
+  display: block;
+}
+.pointing {
+  cursor: pointer;
+}
+.grid {
+  stroke: var(--rule);
+}
+.zero {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.average {
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+.averageLabel,
+.tick {
+  fill: var(--ink-2);
+  font-size: 0.75rem;
+}
+.averageLabel,
+.yTick {
+  text-anchor: end;
+}
+.xTick {
+  text-anchor: middle;
+}
+.tick {
+  font-variant-numeric: tabular-nums;
+}
+.makes,
+.loses {
+  stroke: var(--paper);
+  stroke-width: 2;
+  fill-opacity: 0.88;
+}
+.makes {
+  fill: var(--kept);
+}
+.loses {
+  fill: var(--lost);
+}
+.active {
+  stroke: var(--ink);
+  fill-opacity: 1;
+}
+.label {
+  fill: var(--ink);
+  font-size: 0.8125rem;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.labelBefore {
+  text-anchor: end;
+}

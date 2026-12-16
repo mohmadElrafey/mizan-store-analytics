@@ -1,0 +1,58 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  padding-block: var(--space-3);
+  border-block-start: 1px solid var(--rule-strong);
+  font-size: var(--text-small);
+}
+.privacy summary {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-2);
+  cursor: pointer;
+  list-style: none;
+}
+.privacy summary::-webkit-details-marker {
+  display: none;
+}
+.privacy > p {
+  max-inline-size: 72ch;
+  padding-block: var(--space-1) var(--space-2);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: start;
+  gap: var(--space-1) var(--space-5);
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 1.75rem;
+}
+.currency {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.currency select {
+  border-color: var(--rule);
+  min-block-size: 1.75rem;
+  padding-block: 0;
+}
+.action:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+@media (pointer: coarse) {
+  .action,
+  .currency select,
+  .privacy summary {
+    min-block-size: 2.75rem;
+  }
+}

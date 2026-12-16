@@ -1,0 +1,120 @@
+.stage {
+  position: relative;
+}
+.stage svg {
+  display: block;
+  overflow: visible;
+}
+.grid {
+  stroke: var(--rule);
+}
+.zero {
+  stroke: var(--ink-2);
+}
+.crosshair {
+  stroke: var(--ink-3);
+}
+.panelName {
+  fill: var(--ink);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+.yTick,
+.xTick {
+  fill: var(--ink-2);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.yTick {
+  text-anchor: end;
+}
+.xTick {
+  text-anchor: middle;
+}
+.salesArea {
+  fill: var(--cost);
+  opacity: 0.14;
+}
+.salesLine,
+.previousLine {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.salesLine {
+  stroke: var(--ink);
+}
+.previousLine {
+  stroke: var(--cost);
+  stroke-width: 1.5;
+}
+.previousMark {
+  stroke: var(--cost-strong);
+  stroke-width: 2;
+}
+.dot {
+  fill: var(--ink);
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+.kept {
+  fill: var(--kept);
+}
+.lost {
+  fill: var(--lost);
+}
+.current {
+  opacity: 0.75;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  margin-block-end: var(--space-3);
+  font-size: var(--text-small);
+  color: var(--ink-2);
+}
+.legend li::before {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  inline-size: 1.125rem;
+  block-size: 2px;
+  margin-inline-end: 0.375rem;
+  background: var(--ink);
+}
+.legend .keyKept::before {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  background: var(--kept);
+}
+.legend .keyBefore::before {
+  background: var(--cost-strong);
+}
+.tableWrap {
+  overflow-x: auto;
+}
+.table {
+  inline-size: 100%;
+  margin-block-start: var(--space-3);
+  border-block-start: 1px solid var(--rule-strong);
+}
+.table th,
+.table td {
+  padding: 0.25rem 0.5rem;
+  border-block-end: 1px solid var(--rule);
+  text-align: end;
+  font-weight: 400;
+}
+.table th:first-child {
+  text-align: start;
+  padding-inline-start: 0;
+}
+.table thead th {
+  font-size: var(--text-small);
+  color: var(--ink-2);
+}
+.table tfoot > * > * {
+  font-weight: 600;
+}

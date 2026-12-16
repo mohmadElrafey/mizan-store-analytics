@@ -1,0 +1,40 @@
+import { createContext, type ReactNode, use, useEffect, useMemo } from 'react';
+import type { Currency } from '../domain/assumptions';
+import { ar } from './ar';
+import { en, type Messages } from './en';
+import { createFormatter, type Formatter } from './format';
+import type { Locale } from './locale';
+
+export interface I18n {
+  locale: Locale;
+  currency: Currency;
+  rtl: boolean;
+  t: Messages;
+  fmt: Formatter;
+}
+
+const MESSAGES: Record<Locale, Messages> = { en, ar };
+const I18nContext = createContext<I18n | null>(null);
+
+export function I18nProvider({ locale, currency, children }: { locale: Locale; currency: Currency; children: ReactNode }) {
+  const value = useMemo<I18n>(
+    () => ({ locale, currency, rtl: locale === 'ar', t: MESSAGES[locale], fmt: createFormatter(locale, currency) }),
+    [locale, currency],
+  );
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.lang = locale;
+    root.dir = value.rtl ? 'rtl' : 'ltr';
+    document.title = value.t.meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', value.t.meta.description);
+  }, [locale, value]);
+
+  return <I18nContext value={value}>{children}</I18nContext>;
+}
+
+export function useI18n(): I18n {
+  const value = use(I18nContext);
+  if (!value) throw new Error('useI18n needs an I18nProvider above it');
+  return value;
+}
