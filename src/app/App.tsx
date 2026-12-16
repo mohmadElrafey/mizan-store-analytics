@@ -13,6 +13,7 @@ import { PrintReport } from '../features/report/PrintReport';
 import { Returns } from '../features/returns/Returns';
 import { Header } from '../features/shell/Header';
 import { Methods } from '../features/shell/Methods';
+import { SampleNotice } from '../features/shell/SampleNotice';
 import { SourceBar } from '../features/shell/SourceBar';
 import { Toolbar } from '../features/shell/Toolbar';
 import { Stock } from '../features/stock/Stock';
@@ -20,21 +21,18 @@ import { TrendSection } from '../features/trend/TrendSection';
 import { I18nProvider, useI18n } from '../i18n/I18n';
 import type { Locale } from '../i18n/locale';
 import styles from './App.module.css';
-import { initialCurrency, initialLocale, initialTheme, storeCurrency, storeLocale, storeTheme, type Theme } from './settings';
+import { initialCurrency, storeCurrency, type Theme } from './settings';
 import { useFileDrop } from './useFileDrop';
+import { usePreferences } from './usePreferences';
 import { useStore } from './useStore';
 
 const loadImportDialog = () => import('../features/import/ImportDialog');
 const ImportDialog = lazy(loadImportDialog);
 
 export function App() {
-  const [locale, setLocale] = useState<Locale>(initialLocale);
+  const { locale, theme, changeLocale, changeTheme } = usePreferences();
   const [currency, setCurrency] = useState<Currency>(initialCurrency);
-  const [theme, setTheme] = useState<Theme>(initialTheme);
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
   // Fetched once the page is quiet, so that opening a file also works with the network off.
   useEffect(() => {
     const timer = setTimeout(() => void loadImportDialog().catch(() => undefined), 1500);
@@ -48,18 +46,7 @@ export function App() {
 
   return (
     <I18nProvider locale={locale} currency={currency}>
-      <Workspace
-        theme={theme}
-        onTheme={(next) => {
-          setTheme(next);
-          storeTheme(next);
-        }}
-        onLocale={(next) => {
-          setLocale(next);
-          storeLocale(next);
-        }}
-        onCurrency={changeCurrency}
-      />
+      <Workspace theme={theme} onTheme={changeTheme} onLocale={changeLocale} onCurrency={changeCurrency} />
     </I18nProvider>
   );
 }
@@ -87,14 +74,14 @@ interface WorkspaceProps {
 
 function Workspace({ theme, onTheme, onLocale, onCurrency }: WorkspaceProps) {
   const { t, fmt, locale, currency } = useI18n();
-  const store = useStore(locale, currency, onCurrency);
+  const [importing, setImporting] = useState(false);
+  const [dropped, setDropped] = useState<File | null>(null);
+  const [productKey, setProductKey] = useState<string | null>(null);
+  const store = useStore(locale, currency, onCurrency, importing || productKey !== null);
   const { engine, book, analysis, assumptions } = store;
   // A moving slider redraws the first figure at once; everything below it follows when there is time.
   const settled = useDeferredValue(analysis);
   const settledAssumptions = useDeferredValue(assumptions);
-  const [importing, setImporting] = useState(false);
-  const [dropped, setDropped] = useState<File | null>(null);
-  const [productKey, setProductKey] = useState<string | null>(null);
   const [notice, setNotice] = useState('');
 
   const openImport = useCallback((file: File | null) => {
@@ -162,6 +149,7 @@ function Workspace({ theme, onTheme, onLocale, onCurrency }: WorkspaceProps) {
           </p>
         </div>
 
+        {store.sampleUpdate && <SampleNotice update={store.sampleUpdate} onShow={store.showSampleUpdate} onDismiss={store.dismissSampleUpdate} />}
         {dragging && <div className={styles.dropHint}>{t.import.dropOverlay}</div>}
         {product && analysis && (
           <ProductDetail product={product} range={analysis.current.range} period={analysis.period} assumptions={assumptions} engine={engine} onClose={() => setProductKey(null)} />

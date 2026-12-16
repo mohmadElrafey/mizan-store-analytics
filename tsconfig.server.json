@@ -1,0 +1,7 @@
+{
+  // The functions in api/ run in plain Node, which needs the extension in every relative import.
+  // "nodenext" turns a missing one into a type error here instead of a crash after a deploy.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "module": "nodenext", "moduleResolution": "nodenext", "types": ["node"] },
+  "include": ["api"]
+}

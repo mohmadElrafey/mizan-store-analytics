@@ -1,7 +1,7 @@
 import { isolate, plural } from './plural';
 
 /** A sentence with its figure apart, so the page can set the figure in its own weight and animate it. */
-type FigureSentence = readonly [before: string, figure: string, after: string];
+export type FigureSentence = readonly [before: string, figure: string, after: string];
 
 const count = (n: number, text: string, one: string, other: string): string => plural('en', n, text, { one, other });
 
@@ -34,10 +34,14 @@ export const en = {
     products: (n: number, text: string) => count(n, text, '# product', '# products'),
     privacy: 'Files are read inside this browser and never uploaded.',
     privacyHow:
-      'There is no server behind this page. Your file is opened by the browser itself, and the page’s security policy (connect-src ’self’) blocks it from contacting any other site. Once the page has loaded it also works with the network off.',
+      'The small server behind this page holds the sample store and nothing else, and no part of it accepts a visitor’s file. Your file is opened by the browser itself, and the page’s security policy (connect-src ’self’) blocks it from contacting any other site. While your file is open the page stops asking the server about the sample store, and it also works with the network off.',
     privacyMore: 'How can I check?',
     print: 'Print report',
     exportCsv: 'Export products as CSV',
+    updated: 'The sample store was just changed, and the figures follow.',
+    updateOffered: 'The sample store was changed. Your own figures stay as they are.',
+    showUpdate: 'Show the new store',
+    dismiss: 'Close this message',
     remove: 'Remove my data',
     removed: 'Your data was removed from this browser.',
     keep: 'Keep on this device',

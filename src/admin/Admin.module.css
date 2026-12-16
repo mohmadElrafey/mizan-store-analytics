@@ -1,0 +1,159 @@
+.page {
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+/* On a narrow phone the tools take a line of their own. */
+.header {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+.centre {
+  min-block-size: 70vh;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 2rem;
+  color: var(--ink-2);
+}
+.notice {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  max-inline-size: 30rem;
+  margin: clamp(2rem, 12vh, 8rem) auto;
+  padding-block: var(--space-5);
+  border-block: 1px solid var(--rule-strong);
+  border-block-start: 3px double var(--margin-rule);
+}
+.notice h1 {
+  font-size: var(--text-section);
+}
+.variables {
+  display: grid;
+  gap: var(--space-2);
+}
+.variables code {
+  font-weight: 600;
+}
+
+.main {
+  padding-block-end: 9rem;
+}
+.overview {
+  padding-block: var(--space-5) var(--space-4);
+  border-block-start: 1px solid var(--rule-strong);
+}
+.overview h1 {
+  font-size: var(--text-section);
+  min-block-size: 1.1em;
+}
+.overview h1 + p {
+  margin-block-start: var(--space-1);
+}
+.kept {
+  color: var(--kept);
+}
+.lost {
+  color: var(--lost-text);
+}
+.warning {
+  margin-block-start: var(--space-3);
+  padding-inline-start: var(--space-3);
+  border-inline-start: 3px solid var(--lost);
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin-block-start: var(--space-4);
+}
+.facts dt {
+  font-size: var(--text-small);
+  color: var(--ink-2);
+}
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+.tabs {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 5;
+  padding-block: var(--space-1);
+  background: var(--paper);
+  border-block: 1px solid var(--rule);
+}
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding-block: var(--space-5) var(--space-4);
+}
+.panelHead > div {
+  flex: 1 1 22rem;
+}
+.panelHead h2 {
+  font-size: var(--text-section);
+}
+.panelHead p {
+  max-inline-size: 72ch;
+}
+.foot {
+  margin-block-start: var(--space-7);
+  padding-block-start: var(--space-4);
+  border-block-start: 3px double var(--rule-strong);
+}
+
+.messages {
+  position: fixed;
+  inset-block-end: var(--space-4);
+  inset-inline: var(--space-4);
+  z-index: 10;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+.messages > * {
+  pointer-events: auto;
+}
+.saveBar,
+.refused {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  max-inline-size: 46rem;
+  padding: var(--space-2) var(--space-4);
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  border-block-start: 3px solid var(--kept);
+}
+.refused {
+  border-block-start-color: var(--lost);
+}
+.saveBar p {
+  flex: 1 1 16rem;
+}
+.saveBar a {
+  color: inherit;
+  text-decoration: none;
+}
+.again {
+  margin-block-end: var(--space-4);
+}
+@media (max-width: 40rem) {
+  .tools {
+    gap: 0 var(--space-3);
+    font-size: var(--text-small);
+  }
+}

@@ -24,24 +24,53 @@ export interface Assumptions {
 /** One Saudi riyal or UAE dirham is taken as ten Egyptian pounds when scaling the demo amounts. */
 export const DEMO_SCALE: Record<Currency, number> = { EGP: 1, SAR: 0.1, AED: 0.1 };
 
-const BASE: Omit<Assumptions, 'shippingPerOrder' | 'returnHandling' | 'adsPerMonth'> = {
+/** The figures the panel starts from, with amounts in whole Egyptian pounds. */
+export interface StartingFigures {
+  productCostPercent: number;
+  shippingPerOrder: number;
+  feePercent: number;
+  returnHandling: number;
+  resellablePercent: number;
+  adsPerMonth: number;
+  restockDays: number;
+}
+
+export const DEFAULT_FIGURES: StartingFigures = {
   productCostPercent: 50,
+  shippingPerOrder: 75,
   feePercent: 2.75,
+  returnHandling: 80,
   resellablePercent: 85,
+  adsPerMonth: 39_000,
   restockDays: 14,
-  overrideCost: false,
-  overrideShipping: false,
-  overrideFee: false,
 };
 
-export function sampleAssumptions(currency: Currency): Assumptions {
-  const scale = DEMO_SCALE[currency];
-  return { ...BASE, shippingPerOrder: 7500 * scale, returnHandling: 8000 * scale, adsPerMonth: 3_900_000 * scale };
+export function sampleAssumptions(currency: Currency, figures: StartingFigures = DEFAULT_FIGURES): Assumptions {
+  const minor = (pounds: number): number => Math.round(pounds * DEMO_SCALE[currency] * 100);
+  return {
+    ...figures,
+    shippingPerOrder: minor(figures.shippingPerOrder),
+    returnHandling: minor(figures.returnHandling),
+    adsPerMonth: minor(figures.adsPerMonth),
+    overrideCost: false,
+    overrideShipping: false,
+    overrideFee: false,
+  };
 }
 
 /** For an imported file ads start at zero: inventing a spend the owner never mentioned would be a lie. */
 export function importAssumptions(currency: Currency): Assumptions {
   return { ...sampleAssumptions(currency), adsPerMonth: 0 };
+}
+
+const keysOf = (assumptions: Assumptions): (keyof Assumptions)[] => Object.keys(assumptions) as (keyof Assumptions)[];
+
+export const sameAssumptions = (a: Assumptions, b: Assumptions): boolean => keysOf(a).every((key) => a[key] === b[key]);
+
+/** Moves the panel to new starting figures, except for those the visitor has set. */
+export function carryAssumptions(current: Assumptions, before: Assumptions, after: Assumptions): Assumptions {
+  const moved = keysOf(current).filter((key) => current[key] !== before[key]);
+  return { ...after, ...Object.fromEntries(moved.map((key) => [key, current[key]])) };
 }
 
 export const LIMITS = {

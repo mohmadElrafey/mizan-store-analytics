@@ -16,7 +16,15 @@ export interface I18n {
 const MESSAGES: Record<Locale, Messages> = { en, ar };
 const I18nContext = createContext<I18n | null>(null);
 
-export function I18nProvider({ locale, currency, children }: { locale: Locale; currency: Currency; children: ReactNode }) {
+interface I18nProviderProps {
+  locale: Locale;
+  currency: Currency;
+  /** The page's own title and description, when it is not the site itself. */
+  meta?: Messages['meta'];
+  children: ReactNode;
+}
+
+export function I18nProvider({ locale, currency, meta, children }: I18nProviderProps) {
   const value = useMemo<I18n>(
     () => ({ locale, currency, rtl: locale === 'ar', t: MESSAGES[locale], fmt: createFormatter(locale, currency) }),
     [locale, currency],
@@ -26,9 +34,10 @@ export function I18nProvider({ locale, currency, children }: { locale: Locale; c
     const root = document.documentElement;
     root.lang = locale;
     root.dir = value.rtl ? 'rtl' : 'ltr';
-    document.title = value.t.meta.title;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', value.t.meta.description);
-  }, [locale, value]);
+    const { title, description } = meta ?? value.t.meta;
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+  }, [locale, value, meta]);
 
   return <I18nContext value={value}>{children}</I18nContext>;
 }

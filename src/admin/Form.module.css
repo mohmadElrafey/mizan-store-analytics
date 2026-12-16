@@ -1,0 +1,159 @@
+.group {
+  padding-block: var(--space-4);
+  border-block-start: 1px solid var(--rule);
+}
+.group:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+/* A floated legend sits inside the padding like any heading. */
+.group legend {
+  float: inline-start;
+  padding: 0;
+  inline-size: 100%;
+  margin-block-end: var(--space-3);
+  font-weight: 600;
+}
+.group legend + p {
+  margin-block-end: var(--space-3);
+}
+.grid {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
+  align-items: start;
+  gap: var(--space-4) var(--space-5);
+}
+.wide {
+  grid-column: 1 / -1;
+}
+.field {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+.field label,
+.check label {
+  font-weight: 600;
+}
+.control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.control :global(.field) {
+  flex: 1;
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+/* Focus scrolls a field clear of the buttons that stay at the bottom. */
+.control :global(.field),
+.check input {
+  scroll-margin-block: 2rem 9rem;
+}
+.control .number {
+  flex: 0 1 8rem;
+  text-align: end;
+}
+.field [aria-invalid='true'] {
+  border-color: var(--lost);
+  box-shadow: 0 0 0 1px var(--lost);
+}
+.field input:disabled {
+  background: var(--paper-2);
+  border-color: var(--rule);
+}
+.mistake {
+  color: var(--lost-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.check input {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-block-start: 0.125rem;
+  accent-color: var(--kept);
+}
+.line {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.5rem 2.75rem;
+  align-items: start;
+  gap: var(--space-3);
+}
+.line > button {
+  margin-block-start: 1.6rem;
+}
+.lineFoot {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+.foot {
+  display: grid;
+  gap: var(--space-3);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--rule-strong);
+}
+.sheetFoot {
+  composes: foot;
+  /* Saving stays within reach however long the form is. */
+  position: sticky;
+  /* Below the padding of the sheet, so nothing shows under it. */
+  inset-block-end: calc(-1 * var(--space-7));
+  z-index: 1;
+  margin-block-end: calc(-1 * var(--space-7));
+  padding-block-end: var(--space-4);
+  background: var(--paper);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+p + .actions,
+.failure + .actions {
+  margin-block-start: var(--space-4);
+}
+.foot .actions {
+  margin-block-start: 0;
+}
+.failure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+.failure p {
+  flex: 1 1 14rem;
+}
+.foot .failure {
+  padding-inline-start: var(--space-3);
+  border-inline-start: 3px solid var(--lost);
+}
+.signIn {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  inline-size: min(22rem, 100%);
+}
+.signIn .field {
+  inline-size: 100%;
+}
+.settings {
+  max-inline-size: 52rem;
+  padding-block-start: var(--space-5);
+}
+.settings h2 {
+  font-size: var(--text-section);
+  margin-block-end: var(--space-3);
+}

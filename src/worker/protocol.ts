@@ -5,6 +5,7 @@ import type { PeriodId } from '../domain/period';
 import type { Locale } from '../i18n/locale';
 import type { ReadOptions, ReadSummary, RowProblem } from '../ingest/buildDataset';
 import type { Format, Inspection } from '../ingest/readFile';
+import type { SampleContent } from '../sample/content';
 
 export interface SavedMeta {
   fileName: string;
@@ -21,7 +22,8 @@ export interface ImportOutcome {
 
 /** Every request the page can make, with its arguments and its answer. */
 export interface Api {
-  loadSample: { args: { locale: Locale; currency: Currency }; result: DatasetInfo };
+  /** Null content is the original store. The answer is null when something newer was opened in the meantime. */
+  loadSample: { args: { locale: Locale; currency: Currency; content: SampleContent | null }; result: DatasetInfo | null };
   inspect: { args: { file: Blob; forced: Partial<Format> }; result: Inspection };
   importFile: { args: { file: Blob; format: Format; options: ReadOptions }; result: ImportOutcome };
   analyse: { args: { assumptions: Assumptions; period: PeriodId }; result: Analysis };

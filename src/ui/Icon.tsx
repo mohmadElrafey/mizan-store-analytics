@@ -8,6 +8,11 @@ const PATHS = {
   forward: 'M8 5l5 5-5 5',
   up: 'M5 12l5-5 5 5',
   down: 'M5 8l5 5 5-5',
+  plus: 'M10 4v12M4 10h12',
+  edit: 'M4 16l.8-3.4L13.5 4l2.5 2.5L7.4 15.2zM11.7 5.8l2.5 2.5',
+  trash: 'M4 5.5h12M8 5.5V3.5h4v2M5.5 5.5l.8 11h7.4l.8-11M8.5 8.5v5M11.5 8.5v5',
+  shown: 'M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5zM10 7.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z',
+  hidden: 'M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5zM4 16.5L16 3.5',
   lock: 'M5.5 9h9v7.5h-9zM7.5 9V6.5a2.5 2.5 0 0 1 5 0V9',
 } as const;
 export type IconName = keyof typeof PATHS;

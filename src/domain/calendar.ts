@@ -14,6 +14,12 @@ export function dayFromYmd(year: number, month: number, date: number): number | 
   return exists ? ms / MS_PER_DAY : null;
 }
 
+/** "2026-11-30" to a day, or null when there is no such date. */
+export function dayFromIso(text: string): number | null {
+  const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  return parts && dayFromYmd(Number(parts[1]), Number(parts[2]), Number(parts[3]));
+}
+
 export const dayToDate = (day: number): Date => new Date(day * MS_PER_DAY);
 
 export function dayToIso(day: number): string {

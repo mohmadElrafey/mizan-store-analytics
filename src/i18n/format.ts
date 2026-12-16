@@ -4,7 +4,7 @@ import type { BucketUnit } from '../domain/period';
 import type { Locale } from './locale';
 
 /** Latin digits in both languages, as agreed for the whole product. */
-const TAGS: Record<Locale, string> = { en: 'en-GB', ar: 'ar-EG-u-nu-latn-ca-gregory' };
+export const TAGS: Record<Locale, string> = { en: 'en-GB', ar: 'ar-EG-u-nu-latn-ca-gregory' };
 
 export interface Formatter {
   /** Whole currency units, the normal way to show an amount. */

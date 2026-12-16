@@ -7,6 +7,8 @@ import { buildLedger, type Ledger } from '../domain/ledger';
 import { resolvePeriod } from '../domain/period';
 import type { SkippedRow } from '../ingest/buildDataset';
 import { inspectFile, readOrders } from '../ingest/readFile';
+import type { SampleContent } from '../sample/content';
+import { DEFAULT_CONTENT } from '../sample/defaults';
 import { generateSampleCsv, templateCsv } from '../sample/generate';
 import type { Api, Method } from './protocol';
 import { loadCurrent, removeCurrent, saveCurrent } from './storage';
@@ -22,11 +24,15 @@ export function createEngine(): Handlers {
   let dataset: Dataset | null = null;
   let ledger: Ledger | null = null;
   let ledgerKey = '';
+  let sampleContent: SampleContent = DEFAULT_CONTENT;
+  /** Counts what was opened or is being opened, so that a slow sample never replaces a file opened after it. */
+  let opened = 0;
   let skipped: { headers: string[]; rows: SkippedRow[] } = { headers: [], rows: [] };
 
   const open = (next: Dataset): void => {
     dataset = next;
     ledger = null;
+    opened++;
   };
   const current = (): Dataset => {
     if (!dataset) throw new Error('No dataset is open');
@@ -43,11 +49,14 @@ export function createEngine(): Handlers {
   };
 
   return {
-    async loadSample({ locale, currency }) {
-      const file = new Blob([generateSampleCsv(locale, currency)]);
+    async loadSample({ locale, currency, content }) {
+      const turn = ++opened;
+      const file = new Blob([generateSampleCsv(locale, currency, content ?? DEFAULT_CONTENT)]);
       const { encoding, delimiter, mapping, dates, decimalMark } = await inspectFile(file);
       const { dataset: sample } = await readOrders(file, { encoding, delimiter }, { mapping, decimalMark, dateOrder: dates.order });
       if (!sample) throw new Error('The sample store is empty');
+      if (turn !== opened) return null;
+      sampleContent = content ?? DEFAULT_CONTENT;
       open(sample);
       return describeDataset(sample);
     },
@@ -82,7 +91,7 @@ export function createEngine(): Handlers {
     },
 
     async sampleCsv({ locale, currency, template }) {
-      return template ? templateCsv(locale, currency) : generateSampleCsv(locale, currency);
+      return template ? templateCsv(locale, currency) : generateSampleCsv(locale, currency, sampleContent);
     },
 
     async save(meta) {

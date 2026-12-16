@@ -23,6 +23,12 @@
   max-block-size: min(52rem, 100dvh - 2rem);
   border: 1px solid var(--rule-strong);
 }
+.question {
+  margin: auto;
+  inline-size: min(30rem, 100vw - 2rem);
+  max-block-size: calc(100dvh - 2rem);
+  border: 1px solid var(--rule-strong);
+}
 .frame {
   display: flex;
   flex-direction: column;
